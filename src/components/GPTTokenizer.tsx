@@ -407,10 +407,35 @@ export default function GPTTokenizerDemo() {
 										}}
 										title={`Token ${index}: "${token}"`}
 									>
-										<span className='group-hover/token:animate-pulse'>
+										<span className='group-hover/token:animate-pulse flex items-center gap-0.5'>
+											{/* Highlight leading space (Ġ) */}
+											{token.startsWith('Ġ') && (
+												<span
+													className='font-bold'
+													title='Leading space'
+												>
+													␣
+												</span>
+											)}
+											{/* Highlight newline (Ċ) */}
+											{token.startsWith('Ċ') && (
+												<span
+													className='font-bold'
+													title='Newline'
+												>
+													↵
+												</span>
+											)}
+											{/* Show the rest of the token, removing the special char if present */}
 											{token
+												.replace(/^Ġ/, '')
+												.replace(/^Ċ/, '')
 												.replace(/\s/g, '·')
-												.replace(/\n/g, '↵')}
+												.replace(/\n/g, '↵') || (
+												<span className='opacity-50 italic'>
+													(empty)
+												</span>
+											)}
 										</span>
 									</Badge>
 								))}

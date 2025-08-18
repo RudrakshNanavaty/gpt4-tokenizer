@@ -9,7 +9,7 @@ export class GPTTokenizer {
   private cache: Record<string, string[]> = {};
   private reverseVocab: Record<number, string> = {};
 
-  // GPT'spre-tokenization regex pattern
+  // GPT's pre-tokenization regex pattern
   private readonly pattern = /'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+/gu;
 
   // Complete set of special tokens used in GPT
@@ -254,7 +254,7 @@ export class GPTTokenizer {
       });
     }
 
-    return parts;
+  return parts;
   }
 
   public encode(text: string): number[] {
